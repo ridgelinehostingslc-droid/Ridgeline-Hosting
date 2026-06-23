@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ridgeline Hosting — Cleaning &amp; Property Management for Mountain Rentals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --spruce:#1C2521;
+    --pine:#3D4F47;
+    --snowfield:#F7F5F0;
+    --sage:#8B9D93;
+    --rust:#C9742F;
+    --rust-dark:#A85F23;
+    --line: rgba(28,37,33,0.12);
+    --shadow: 0 12px 32px rgba(28,37,33,0.10);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--snowfield);
+    color:var(--spruce);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    color:var(--spruce);
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+
+  /* Topographic contour motif - reusable */
+  .contours{
+    position:absolute;inset:0;
+    pointer-events:none;
+    opacity:0.5;
+  }
+  .contours svg{width:100%;height:100%;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,245,240,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1.25rem;
+    display:flex;align-items:center;gap:9px;
+    letter-spacing:-0.01em;
+  }
+  .logo svg{width:22px;height:22px;flex-shrink:0;}
+  .nav-links{display:flex;align-items:center;gap:36px;}
+  .nav-links a{
+    font-size:0.92rem;font-weight:500;color:var(--pine);
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--rust);}
+  .nav-cta{
+    background:var(--spruce);color:var(--snowfield);
+    padding:11px 22px;border-radius:3px;
+    font-size:0.88rem;font-weight:600;
+    transition:background 0.2s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--rust-dark);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+  .nav-toggle svg{width:24px;height:24px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:88px 0 76px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;
+    gap:56px;align-items:center;
+    position:relative;z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.78rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;
+    color:var(--rust-dark);
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";width:18px;height:1.5px;background:var(--rust);
+  }
+  .hero h1{
+    font-size:3.4rem;line-height:1.04;letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--rust);
+  }
+  .hero p.lede{
+    font-size:1.13rem;color:var(--pine);max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn-primary{
+    background:var(--spruce);color:var(--snowfield);
+    padding:15px 28px;border-radius:3px;
+    font-weight:600;font-size:0.95rem;
+    transition:background 0.2s, transform 0.2s;
+    display:inline-block;border:1px solid var(--spruce);
+  }
+  .btn-primary:hover{background:var(--rust-dark);border-color:var(--rust-dark);transform:translateY(-1px);}
+  .btn-secondary{
+    padding:15px 28px;border-radius:3px;
+    font-weight:600;font-size:0.95rem;
+    border:1px solid var(--pine);color:var(--spruce);
+    transition:border-color 0.2s, background 0.2s;
+    display:inline-block;
+  }
+  .btn-secondary:hover{border-color:var(--rust);background:rgba(201,116,47,0.06);}
+  .hero-stats{display:flex;gap:34px;flex-wrap:wrap;}
+  .hstat b{
+    display:block;font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;color:var(--spruce);
+  }
+  .hstat span{font-size:0.8rem;color:var(--pine);}
+
+  .hero-visual{
+    position:relative;
+    border-radius:6px;
+    overflow:hidden;
+    aspect-ratio:4/5;
+    background:linear-gradient(155deg,#2A3A33,#1C2521);
+    box-shadow:var(--shadow);
+  }
+  .hero-visual .topo-overlay{position:absolute;inset:0;opacity:0.35;}
+  .hero-visual .badge{
+    position:absolute;bottom:22px;left:22px;right:22px;
+    background:rgba(247,245,240,0.96);
+    border-radius:4px;padding:18px 20px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .badge-icon{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--rust);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .badge-icon svg{width:18px;height:18px;color:white;}
+  .badge b{display:block;font-family:'Space Grotesk',sans-serif;font-size:0.95rem;}
+  .badge span{font-size:0.8rem;color:var(--pine);}
+
+  /* ===== TRUST STRIP ===== */
+  .trust-strip{
+    border-bottom:1px solid var(--line);
+    background:#EFEBE2;
+  }
+  .trust-strip .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;flex-wrap:wrap;gap:16px;
+  }
+  .trust-item{
+    display:flex;align-items:center;gap:9px;
+    font-size:0.85rem;font-weight:500;color:var(--pine);
+  }
+  .trust-item svg{width:16px;height:16px;color:var(--rust);flex-shrink:0;}
+
+  /* ===== SECTION HEADERS ===== */
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:2.3rem;line-height:1.12;margin-bottom:14px;}
+  .section-head p{color:var(--pine);font-size:1.04rem;}
+  .section-pad{padding:96px 0;}
+
+  /* ===== PRICING ===== */
+  .pricing{background:var(--spruce);color:var(--snowfield);}
+  .pricing .section-head h2{color:var(--snowfield);}
+  .pricing .section-head p{color:#B9C4BD;}
+  .pricing .eyebrow{color:var(--rust);}
+
+  .pricing-tabs{
+    display:flex;gap:4px;background:rgba(247,245,240,0.08);
+    padding:4px;border-radius:5px;width:fit-content;margin-bottom:44px;
+  }
+  .ptab{
+    padding:10px 22px;border-radius:3px;
+    font-size:0.88rem;font-weight:600;cursor:pointer;
+    border:none;background:transparent;color:#B9C4BD;
+    font-family:'Inter',sans-serif;
+    transition:background 0.2s,color 0.2s;
+  }
+  .ptab.active{background:var(--snowfield);color:var(--spruce);}
+
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .price-card{
+    background:rgba(247,245,240,0.04);
+    border:1px solid rgba(247,245,240,0.14);
+    border-radius:6px;padding:34px 28px;
+    display:flex;flex-direction:column;
+    transition:border-color 0.25s, background 0.25s;
+  }
+  .price-card.featured{
+    background:var(--snowfield);color:var(--spruce);
+    border-color:var(--snowfield);
+    position:relative;
+  }
+  .price-card.featured .price-tag-label{
+    position:absolute;top:-13px;left:28px;
+    background:var(--rust);color:white;
+    font-size:0.7rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+    padding:5px 12px;border-radius:20px;
+  }
+  .price-card h3{font-size:1.3rem;margin-bottom:6px;}
+  .price-card.featured h3{color:var(--spruce);}
+  .price-card .pdesc{font-size:0.88rem;color:#B9C4BD;margin-bottom:22px;min-height:40px;}
+  .price-card.featured .pdesc{color:var(--pine);}
+  .price-amt{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:2.5rem;letter-spacing:-0.02em;line-height:1;
+    margin-bottom:4px;
+  }
+  .price-amt sup{font-size:1rem;font-weight:600;}
+  .price-unit{font-size:0.82rem;color:#B9C4BD;margin-bottom:26px;}
+  .price-card.featured .price-unit{color:var(--pine);}
+  .price-list{list-style:none;margin-bottom:28px;flex-grow:1;}
+  .price-list li{
+    display:flex;align-items:flex-start;gap:10px;
+    font-size:0.89rem;padding:8px 0;
+    border-top:1px solid rgba(247,245,240,0.1);
+  }
+  .price-card.featured .price-list li{border-top:1px solid rgba(28,37,33,0.1);}
+  .price-list li:first-child{border-top:none;}
+  .price-list svg{width:15px;height:15px;flex-shrink:0;margin-top:2px;color:var(--rust);}
+  .price-cta{
+    text-align:center;padding:13px;border-radius:3px;
+    font-weight:600;font-size:0.9rem;
+    border:1px solid rgba(247,245,240,0.3);color:var(--snowfield);
+    transition:background 0.2s;
+  }
+  .price-cta:hover{background:rgba(247,245,240,0.1);}
+  .price-card.featured .price-cta{
+    background:var(--rust);border-color:var(--rust);color:white;
+  }
+  .price-card.featured .price-cta:hover{background:var(--rust-dark);}
+  .price-foot-note{
+    margin-top:30px;font-size:0.85rem;color:#9AA8A1;text-align:center;
+  }
+  .price-foot-note a{color:var(--rust);text-decoration:underline;text-underline-offset:3px;}
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .steps::before{
+    content:"";position:absolute;top:23px;left:0;right:0;height:1px;
+    background:repeating-linear-gradient(to right, var(--sage) 0 8px, transparent 8px 16px);
+    z-index:0;
+  }
+  .step{position:relative;z-index:1;padding-right:24px;}
+  .step-num{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--snowfield);border:1.5px solid var(--spruce);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;
+    margin-bottom:20px;
+  }
+  .step h4{font-size:1.05rem;margin-bottom:9px;}
+  .step p{font-size:0.89rem;color:var(--pine);}
+
+  /* ===== SERVICES DETAIL ===== */
+  .services-detail{background:#EFEBE2;}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .svc-card{
+    background:var(--snowfield);border:1px solid var(--line);
+    border-radius:6px;padding:30px;
+  }
+  .svc-card .svc-icon{
+    width:42px;height:42px;border-radius:8px;
+    background:rgba(201,116,47,0.12);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .svc-card .svc-icon svg{width:21px;height:21px;color:var(--rust-dark);}
+  .svc-card h4{font-size:1.08rem;margin-bottom:8px;}
+  .svc-card p{font-size:0.89rem;color:var(--pine);}
+
+  /* ===== TESTIMONIAL ===== */
+  .testimonial-strip{
+    padding:80px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+  .t-card blockquote{
+    font-family:'Space Grotesk',sans-serif;font-size:1.05rem;line-height:1.45;
+    margin-bottom:18px;color:var(--spruce);
+  }
+  .t-card .t-author{font-size:0.85rem;color:var(--pine);font-weight:500;}
+  .t-card .t-stars{color:var(--rust);font-size:0.85rem;margin-bottom:10px;letter-spacing:2px;}
+
+  /* ===== SCHEDULER / FORM ===== */
+  .scheduler{background:var(--spruce);color:var(--snowfield);position:relative;overflow:hidden;}
+  .sched-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:60px;align-items:start;position:relative;z-index:2;}
+  .sched-left .eyebrow{color:var(--rust);}
+  .sched-left h2{color:var(--snowfield);font-size:2.3rem;margin-bottom:16px;line-height:1.12;}
+  .sched-left p{color:#B9C4BD;font-size:1.02rem;margin-bottom:30px;}
+  .sched-points{list-style:none;}
+  .sched-points li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:14px 0;border-top:1px solid rgba(247,245,240,0.12);
+    font-size:0.92rem;color:#D8DFDB;
+  }
+  .sched-points li:first-child{border-top:none;}
+  .sched-points svg{width:17px;height:17px;color:var(--rust);flex-shrink:0;margin-top:1px;}
+
+  .booking-card{
+    background:var(--snowfield);color:var(--spruce);
+    border-radius:8px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,0.3);
+  }
+  .booking-card h3{font-size:1.2rem;margin-bottom:4px;}
+  .booking-card .sub{font-size:0.85rem;color:var(--pine);margin-bottom:24px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:0.78rem;font-weight:600;color:var(--pine);text-transform:uppercase;letter-spacing:0.03em;}
+  .field input, .field select, .field textarea{
+    border:1px solid var(--line);border-radius:4px;
+    padding:11px 13px;font-family:'Inter',sans-serif;font-size:0.92rem;
+    background:var(--snowfield);color:var(--spruce);
+    transition:border-color 0.2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;border-color:var(--rust);
+  }
+  .field textarea{resize:vertical;min-height:64px;}
+  .tier-select{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+  .tier-opt{
+    border:1.5px solid var(--line);border-radius:4px;
+    padding:10px 8px;text-align:center;cursor:pointer;
+    font-size:0.82rem;font-weight:600;color:var(--pine);
+    transition:border-color 0.2s,background 0.2s,color 0.2s;
+  }
+  .tier-opt.selected{border-color:var(--rust);background:rgba(201,116,47,0.08);color:var(--rust-dark);}
+  .booking-submit{
+    width:100%;background:var(--rust);color:white;border:none;
+    padding:15px;border-radius:4px;font-weight:700;font-size:0.96rem;
+    cursor:pointer;transition:background 0.2s;margin-top:6px;
+    font-family:'Inter',sans-serif;
+  }
+  .booking-submit:hover{background:var(--rust-dark);}
+  .form-note{font-size:0.78rem;color:var(--sage);text-align:center;margin-top:12px;}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;cursor:pointer;font-weight:600;font-size:1rem;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .faq-q svg{width:18px;height:18px;flex-shrink:0;transition:transform 0.25s;color:var(--rust);}
+  .faq-item.open .faq-q svg{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height 0.3s ease, padding 0.3s ease;
+    font-size:0.92rem;color:var(--pine);
+  }
+  .faq-item.open .faq-a{max-height:200px;padding-bottom:22px;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--spruce);color:#B9C4BD;padding:60px 0 28px;}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
+  .foot-logo{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;
+    color:var(--snowfield);display:flex;align-items:center;gap:9px;margin-bottom:14px;
+  }
+  .foot-logo svg{width:20px;height:20px;}
+  .foot-grid p{font-size:0.88rem;max-width:260px;}
+  .foot-col h5{
+    font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--snowfield);margin-bottom:16px;
+  }
+  .foot-col a{display:block;font-size:0.88rem;padding:6px 0;color:#B9C4BD;transition:color 0.2s;}
+  .foot-col a:hover{color:var(--rust);}
+  .foot-bottom{
+    border-top:1px solid rgba(247,245,240,0.12);padding-top:24px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-size:0.8rem;color:#8B9A93;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{aspect-ratio:16/9;order:-1;}
+    .hero h1{font-size:2.5rem;}
+    .price-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}
+    .steps{grid-template-columns:1fr 1fr;row-gap:36px;}
+    .steps::before{display:none;}
+    .svc-grid{grid-template-columns:1fr;}
+    .t-grid{grid-template-columns:1fr;gap:30px;}
+    .sched-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+  }
+  @media (max-width:560px){
+    .hero h1{font-size:2.05rem;}
+    .form-row{grid-template-columns:1fr;}
+    .tier-select{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .trust-strip .wrap{justify-content:flex-start;}
+    .section-head h2{font-size:1.8rem;}
+    .booking-card{padding:24px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M2 19L9 6L13 13L16 8L22 19H2Z" stroke="#C9742F" stroke-width="2" stroke-linejoin="round"/></svg>
+      Ridgeline Hosting
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it Works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#book" class="nav-cta">Get a Quote</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="contours" id="hero-contours"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Serving Park City &amp; the Wasatch Back</div>
+        <h1>Turnovers handled<br>while you're <em>off the mountain.</em></h1>
+        <p class="lede">Ridgeline Hosting cleans, restocks, and manages your short-term rental between every guest — so your reviews stay five-star and your calendar stays full.</p>
+        <div class="hero-ctas">
+          <a href="#book" class="btn-primary">Schedule a Cleaning</a>
+          <a href="#pricing" class="btn-secondary">See Pricing</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b>340+</b><span>turnovers / season</span></div>
+          <div class="hstat"><b>4.9★</b><span>avg. guest rating after clean</span></div>
+          <div class="hstat"><b>&lt;2hr</b><span>average turnover time</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="topo-overlay">
+          <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#F7F5F0" stroke-width="1">
+              <path d="M-20,420 Q100,380 200,400 T420,360" opacity="0.5"/>
+              <path d="M-20,380 Q110,340 210,360 T420,320" opacity="0.4"/>
+              <path d="M-20,340 Q120,300 220,320 T420,280" opacity="0.5"/>
+              <path d="M-20,300 Q130,260 230,280 T420,240" opacity="0.35"/>
+              <path d="M-20,260 Q140,220 240,240 T420,200" opacity="0.4"/>
+              <path d="M-20,220 Q150,180 250,200 T420,160" opacity="0.3"/>
+              <path d="M-20,180 Q160,140 260,160 T420,120" opacity="0.35"/>
+              <path d="M-20,140 Q170,100 270,120 T420,80" opacity="0.25"/>
+            </g>
+          </svg>
+        </div>
+        <div class="badge">
+          <div class="badge-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <b>Unit ready for check-in</b>
+            <span>Photo-verified &amp; logged in your dashboard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6V12C4 17 7.5 20.5 12 22C16.5 20.5 20 17 20 12V6L12 2Z" stroke="currentColor" stroke-width="1.8"/></svg>Bonded &amp; insured</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Same-day turnaround</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11L12 4L21 11V20H3V11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Local Wasatch Back crews</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12H20M4 12L8 8M4 12L8 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Synced to your booking calendar</div>
+  </div>
+</div>
+
+<section class="section-pad" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Three tiers. No surprise line items.</h2>
+      <p>Pick by property, not by guesswork. Switch between cleaning-only and full property management pricing below.</p>
+    </div>
+  </div>
+
+  <div class="pricing" style="border-radius:8px;margin:0 28px;max-width:1180px;margin-left:auto;margin-right:auto;padding:48px 40px;">
+    <div class="pricing-tabs" role="tablist">
+      <button class="ptab active" data-target="clean">Cleaning</button>
+      <button class="ptab" data-target="manage">Property Management</button>
+    </div>
+
+    <!-- CLEANING TIERS -->
+    <div class="price-grid" id="clean-panel">
+      <div class="price-card">
+        <h3>Basic Turnover</h3>
+        <p class="pdesc">Standard guest-to-guest clean for studios &amp; 1BR units.</p>
+        <div class="price-amt">$85<sup>+</sup></div>
+        <div class="price-unit">per turnover, studio–1BR</div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Full clean: kitchen, bath, living areas</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Bed made with fresh linens</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Trash &amp; recycling out</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Photo confirmation sent</li>
+        </ul>
+        <a href="#book" class="price-cta">Choose Basic</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-tag-label">Most Booked</div>
+        <h3>Standard Turnover</h3>
+        <p class="pdesc">Our default for 2–3BR mountain rentals with hot tubs or gear rooms.</p>
+        <div class="price-amt">$140<sup>+</sup></div>
+        <div class="price-unit">per turnover, 2–3BR</div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Basic</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Hot tub check &amp; chemical balance</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Ski/gear room reset</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Restock: coffee, soap, paper goods</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Damage &amp; maintenance report</li>
+        </ul>
+        <a href="#book" class="price-cta">Choose Standard</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Advanced Turnover</h3>
+        <p class="pdesc">Large chalets, 4BR+, multi-level, or high-turnover peak-season units.</p>
+        <div class="price-amt">$220<sup>+</sup></div>
+        <div class="price-unit">per turnover, 4BR+</div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Standard</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Interior window &amp; deck detailing</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Linen laundering on-site</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Two-person crew, priority slot</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Same-day emergency turn available</li>
+        </ul>
+        <a href="#book" class="price-cta">Choose Advanced</a>
+      </div>
+    </div>
+
+    <!-- MANAGEMENT TIERS -->
+    <div class="price-grid" id="manage-panel" style="display:none;">
+      <div class="price-card">
+        <h3>Basic Management</h3>
+        <p class="pdesc">You self-host on Airbnb/VRBO — we just handle the physical turnover side.</p>
+        <div class="price-amt">12<sup>%</sup></div>
+        <div class="price-unit">of booking revenue</div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Calendar-synced cleaning dispatch</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Standard turnover included</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Linen &amp; supply restocking</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly maintenance walkthrough</li>
+        </ul>
+        <a href="#book" class="price-cta">Choose Basic</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-tag-label">Most Booked</div>
+        <h3>Standard Management</h3>
+        <p class="pdesc">Full-service hosting support while you keep ownership of the listing.</p>
+        <div class="price-amt">18<sup>%</sup></div>
+        <div class="price-unit">of booking revenue</div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Basic</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Guest messaging &amp; check-in support</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>24/7 local issue response</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Quarterly deep clean included</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly revenue &amp; condition report</li>
+        </ul>
+        <a href="#book" class="price-cta">Choose Standard</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Advanced Management</h3>
+        <p class="pdesc">Full-stack hosting: we list, price, host, and maintain — you just collect.</p>
+        <div class="price-amt">25<sup>%</sup></div>
+        <div class="price-unit">of booking revenue</div>
+        <ul class="price-list">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Standard</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dynamic pricing &amp; listing optimization</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Multi-platform listing (Airbnb, VRBO, direct)</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Preventative maintenance program</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated property manager</li>
+        </ul>
+        <a href="#book" class="price-cta">Choose Advanced</a>
+      </div>
+    </div>
+
+    <p class="price-foot-note">Square footage, hot tubs, and bunk rooms may adjust quoted pricing. <a href="#book">Get an exact quote</a> for your unit.</p>
+  </div>
+</section>
+
+<section class="section-pad" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How it Works</div>
+      <h2>Booked to guest-ready, on autopilot.</h2>
+      <p>Connect your calendar once. Every checkout after that triggers the rest automatically.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Sync your calendar</h4>
+        <p>Connect Airbnb, VRBO, or your direct booking calendar in under five minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>We dispatch the crew</h4>
+        <p>Every checkout auto-schedules a turnover with a local Wasatch Back crew.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Clean, stock, inspect</h4>
+        <p>Full turnover plus a photo-logged condition &amp; maintenance check.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>You get the all-clear</h4>
+        <p>A ready-for-check-in notification lands in your inbox and dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad services-detail" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What's Included</div>
+      <h2>Built for mountain properties specifically.</h2>
+      <p>Hot tubs, ski rooms, and snow days aren't an afterthought here — they're the job.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12C4 12 6 8 12 8C18 8 20 12 20 12M4 17H20M7 17V19M17 17V19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>Hot tub &amp; spa care</h4>
+        <p>Chemical balancing, filter checks, and cover resets included at Standard tier and above.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M5 21V11L12 5L19 11V21H14V15H10V21H5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+        <h4>Gear &amp; mudroom reset</h4>
+        <p>Boot dryers checked, gear racks straightened, salt and slush mopped from entries.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2V5M12 19V22M22 12H19M5 12H2M19.07 4.93L17 7M7 17L4.93 19.07M19.07 19.07L17 17M7 7L4.93 4.93" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>Restock &amp; supplies</h4>
+        <p>Coffee, soap, paper goods, and firewood (where applicable) replenished every turn.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M9 11L12 14L22 4M21 12V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h4>Damage &amp; maintenance logs</h4>
+        <p>Every visit includes a photo-documented walkthrough flagged straight to your dashboard.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 6H21M3 12H21M3 18H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h4>Linen laundering</h4>
+        <p>On-site or off-site laundering so you're never short a clean set during back-to-back bookings.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8V12L15 14M21 12C21 16.97 16.97 21 12 21C7.03 21 3 16.97 3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12Z" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        <h4>Same-day &amp; emergency turns</h4>
+        <p>Last-minute booking or guest mishap? Advanced tier covers rush turnovers within hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial-strip">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:44px;">
+      <div class="eyebrow">From Owners on the Mountain</div>
+      <h2 style="font-size:1.9rem;">What hosts say after their first season.</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"Our turnaround time used to be our biggest headache. Now I don't even think about it between bookings."</blockquote>
+        <div class="t-author">— Owner, 3BR condo, Deer Valley</div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"They caught a slow leak under the hot tub during a routine clean. Saved us a five-figure repair."</blockquote>
+        <div class="t-author">— Owner, chalet, Park City</div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <blockquote>"Switched from self-managing to their Standard plan. Reviews mentioning cleanliness went up almost immediately."</blockquote>
+        <div class="t-author">— Owner, 2BR townhome, Kimball Junction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scheduler section-pad" id="book">
+  <div class="contours" style="opacity:0.18;">
+    <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <g fill="none" stroke="#F7F5F0" stroke-width="1">
+        <path d="M-50,500 Q300,440 600,470 T1250,420"/>
+        <path d="M-50,440 Q320,380 620,410 T1250,360"/>
+        <path d="M-50,380 Q340,320 640,350 T1250,300"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="sched-grid">
+      <div class="sched-left">
+        <div class="eyebrow">Easy Scheduling</div>
+        <h2>Get on the calendar in two minutes.</h2>
+        <p>Tell us about your property and pick a tier. We'll confirm your first turnover date and send a calendar-sync link within one business day.</p>
+        <ul class="sched-points">
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>No long-term contract on cleaning-only plans</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Recurring turnovers auto-scheduled from your booking calendar</li>
+          <li><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Reschedule or rush a turn anytime from your dashboard</li>
+        </ul>
+      </div>
+
+      <div class="booking-card">
+        <h3>Request your first turnover</h3>
+        <p class="sub">Fields marked with an asterisk are required.</p>
+        <form onsubmit="event.preventDefault(); document.getElementById('form-confirm').style.display='block'; this.style.display='none';">
+          <div class="form-row">
+            <div class="field"><label>First name*</label><input type="text" required></div>
+            <div class="field"><label>Last name*</label><input type="text" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Email*</label><input type="email" required></div>
+            <div class="field"><label>Phone*</label><input type="tel" required></div>
+          </div>
+          <div class="field full" style="margin-bottom:14px;">
+            <label>Property address*</label>
+            <input type="text" placeholder="Street, Park City / Wasatch Back" required>
+          </div>
+          <div class="form-row">
+            <div class="field"><label>Bedrooms*</label>
+              <select required>
+                <option value="">Select</option>
+                <option>Studio / 1BR</option>
+                <option>2–3BR</option>
+                <option>4BR+</option>
+              </select>
+            </div>
+            <div class="field"><label>Desired start date*</label><input type="date" required></div>
+          </div>
+          <div class="field full" style="margin-bottom:8px;">
+            <label>Service tier*</label>
+          </div>
+          <div class="tier-select" id="tier-select">
+            <div class="tier-opt" data-tier="Basic">Basic</div>
+            <div class="tier-opt selected" data-tier="Standard">Standard</div>
+            <div class="tier-opt" data-tier="Advanced">Advanced</div>
+          </div>
+          <div class="field full" style="margin-bottom:18px;">
+            <label>Anything we should know?</label>
+            <textarea placeholder="Hot tub, gate codes, pets, special requests..."></textarea>
+          </div>
+          <button type="submit" class="booking-submit">Request Turnover Date</button>
+          <p class="form-note">We'll reply within one business day to confirm scheduling.</p>
+        </form>
+        <div id="form-confirm" style="display:none;text-align:center;padding:30px 10px;">
+          <div class="badge-icon" style="margin:0 auto 16px;"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17L4 12" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3 style="margin-bottom:6px;">Request received</h3>
+          <p style="color:var(--pine);font-size:0.92rem;">We'll be in touch within one business day to confirm your first turnover.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you book.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q">What's the difference between cleaning and management plans? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="faq-a"><p>Cleaning plans are flat-rate, per-turnover — you keep hosting the listing yourself. Management plans are revenue-share and include guest messaging, pricing, and full hosting support on top of the physical turnover.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I switch tiers between seasons? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="faq-a"><p>Yes. Most owners move up to Advanced during peak ski season and back down to Standard or Basic in shoulder season. No penalty for switching.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does calendar sync work? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="faq-a"><p>We connect via iCal to Airbnb, VRBO, or your PMS. Every new checkout date automatically creates a turnover job — no manual scheduling required.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if a guest leaves the unit in bad shape? <svg viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="faq-a"><p>Crews photo-log condition on arrival. Excess mess beyond normal wear is flagged immediately with photos so you can pursue a resolution fee through your platform.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2 19L9 6L13 13L16 8L22 19H2Z" stroke="#C9742F" stroke-width="2" stroke-linejoin="round"/></svg>
+          Ridgeline Hosting
+        </div>
+        <p>Cleaning and property management for short-term rentals across Park City and the Wasatch Back.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h5>For Owners</h5>
+        <a href="#book">Schedule a Cleaning</a>
+        <a href="#how">How it Works</a>
+        <a href="#">Owner Dashboard</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <a href="mailto:hello@ridgelinehosting.com">hello@ridgelinehosting.com</a>
+        <a href="tel:4359998200">(435) 999-8200</a>
+        <a href="#">Park City, UT</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Ridgeline Hosting. All rights reserved.</span>
+      <span>Bonded &amp; insured in the State of Utah.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Pricing tab toggle
+  document.querySelectorAll('.ptab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.target;
+      document.getElementById('clean-panel').style.display = target==='clean' ? 'grid' : 'none';
+      document.getElementById('manage-panel').style.display = target==='manage' ? 'grid' : 'none';
+    });
+  });
+
+  // Tier select in booking form
+  document.querySelectorAll('.tier-opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      document.querySelectorAll('.tier-opt').forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.addEventListener('click', ()=>{
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Hero background contour lines
+  document.getElementById('hero-contours').innerHTML = `
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="none" stroke="#1C2521" stroke-width="1" opacity="0.06">
+        <path d="M-50,600 Q250,520 550,560 T1250,500"/>
+        <path d="M-50,540 Q270,460 570,500 T1250,440"/>
+        <path d="M-50,480 Q290,400 590,440 T1250,380"/>
+        <path d="M-50,420 Q310,340 610,380 T1250,320"/>
+      </g>
+    </svg>
+  `;
+
+  // Mobile nav toggle (simple show/hide if needed later)
+</script>
+
+</body>
+</html>
